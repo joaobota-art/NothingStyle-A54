@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
         LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);
         TextView btitle=label("BATERIA",10,MUTED);btitle.setLetterSpacing(.15f);row.addView(btitle,new LinearLayout.LayoutParams(0,dp(22),1));
         int level=battery();row.addView(mono(level+"%",17,WHITE));batteryCard.addView(row);
-        View track=new View(this);track.setBackground(shape(0xff303436,5));LinearLayout.LayoutParams tp=lp(-1,5);tp.topMargin=dp(12);batteryCard.addView(track,tp);
+        View track=new View(this);track.setBackground(shape(0xff303436,5));LinearLayout.LayoutParams tp=lp(-1,5);tp.topMargin=dp(12);
         View fill=new View(this);fill.setBackground(shape(level<20?RED:WHITE,5));FrameLayout bar=new FrameLayout(this);bar.addView(track);FrameLayout.LayoutParams fp=new FrameLayout.LayoutParams(Math.max(dp(4),(int)(getResources().getDisplayMetrics().widthPixels-getResources().getDisplayMetrics().density*76)*level/100),dp(5),Gravity.LEFT|Gravity.TOP);bar.addView(fill,fp);
         batteryCard.removeView(track);batteryCard.addView(bar,tp);
         TextView device=label("GALAXY A54  ·  5G",10,MUTED);LinearLayout.LayoutParams devp=lp(-1,-2);devp.topMargin=dp(11);batteryCard.addView(device,devp);
