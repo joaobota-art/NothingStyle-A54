@@ -101,7 +101,7 @@ public class MainActivity extends Activity {
         List<ResolveInfo> list=pm.queryIntentActivities(intent,0);Collections.sort(list,(a,b)->String.CASE_INSENSITIVE_ORDER.compare(a.loadLabel(pm).toString(),b.loadLabel(pm).toString()));
         int n=0;for(ResolveInfo ri:list){String name=ri.loadLabel(pm).toString();if(!name.toLowerCase(Locale.ROOT).contains(q.toLowerCase(Locale.ROOT)))continue;n++;
             LinearLayout item=new LinearLayout(this);item.setGravity(Gravity.CENTER_VERTICAL);item.setPadding(dp(9),dp(10),dp(9),dp(10));
-            ImageView icon=new ImageView(this);icon.setImageDrawable(ri.loadIcon(pm));icon.setColorFilter(ColorMatrixColorFilter(new ColorMatrix(new float[]{.33f,.33f,.33f,0,0,.33f,.33f,.33f,0,0,.33f,.33f,.33f,0,0,0,0,0,1,0})));item.addView(icon,lp(36,36));
+            ImageView icon=new ImageView(this);icon.setImageDrawable(ri.loadIcon(pm));icon.setColorFilter(new ColorMatrixColorFilter(new ColorMatrix(new float[]{.33f,.33f,.33f,0,0,.33f,.33f,.33f,0,0,.33f,.33f,.33f,0,0,0,0,0,1,0})));item.addView(icon,lp(36,36));
             TextView nameView=label(name,14,WHITE);LinearLayout.LayoutParams np=new LinearLayout.LayoutParams(0,dp(42),1);np.leftMargin=dp(14);item.addView(nameView,np);
             item.addView(mono("↗",15,MUTED));item.setOnClickListener(v->{try{startActivity(pm.getLaunchIntentForPackage(ri.activityInfo.packageName));}catch(Exception ignored){}});
             appList.addView(item);View line=new View(this);line.setBackgroundColor(LINE);appList.addView(line,lp(-1,1));
